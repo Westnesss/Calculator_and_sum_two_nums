@@ -1,11 +1,13 @@
-﻿## Descripción
-¿Qué módulo o cambio implementa este PR?
+﻿## Etapa del flujo
+- [ ] `feature/*` → `develop`
+- [ ] `develop` → `test`
+- [ ] `test` → `main`
 
-## Spec SDD asociada
-- Archivo en `/specs`: `specs/NOMBRE-modulo.md`
+## Resumen de cambios
+¿Qué se hizo o qué se integra en este PR?
 
-## Checklist
-- [ ] Cumple con los criterios de aceptación de la spec
-- [ ] Incluye botón "Volver al menú" (si aplica)
-- [ ] Sin errores ni warnings en consola
-- [ ] Probado en móvil y escritorio
+## Checklist de revisión
+- [ ] Cumple con los criterios de aceptación
+- [ ] Sin errores en la consola del navegador
+- [ ] Probado en vista móvil y escritorio
+- [ ] Commits con Conventional Commits (`feat:`, `fix:`, `docs:`, `style:`, `refactor:`, `test:`, `chore:`)

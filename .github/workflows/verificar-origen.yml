@@ -1,0 +1,21 @@
+﻿name: Verificar rama de origen
+on:
+  pull_request:
+    branches: [main, test]
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validar flujo develop -> test -> main
+        run: |
+          BASE="${{ github.base_ref }}"
+          HEAD="${{ github.head_ref }}"
+          echo "PR de $HEAD hacia $BASE"
+          if [ "$BASE" = "main" ] && [ "$HEAD" != "test" ]; then
+            echo "Solo se permite PR desde test hacia main"
+            exit 1
+          fi
+          if [ "$BASE" = "test" ] && [ "$HEAD" != "develop" ]; then
+            echo "Solo se permite PR desde develop hacia test"
+            exit 1
+          fi
