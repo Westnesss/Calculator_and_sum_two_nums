@@ -1,0 +1,8 @@
+﻿node_modules
+dist
+.env
+.env.local
+.turbo
+.idea
+.DS_Store
+*.log
