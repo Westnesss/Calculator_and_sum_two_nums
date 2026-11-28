@@ -1,0 +1,103 @@
+.sum-page {
+    --bg: #0f1c26;
+    --card: #162a37;
+    --accent: #2dd4bf;
+    --action: #f5b942;
+    --text: #e6f2f1;
+    --muted: #8fa9b3;
+    --danger: #ff8f7a;
+
+    min-height: 100vh;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 1.5rem;
+    display: grid;
+    place-items: center;
+    color: var(--text);
+    background:
+            radial-gradient(circle at 20% 15%, rgba(74, 222, 128, 0.15), transparent 45%),
+            var(--bg);
+}
+
+.sum-card {
+    width: 100%;
+    max-width: 520px;
+    padding: 2rem;
+    background: var(--card);
+    border: 1px solid rgba(74, 222, 128, 0.3);
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.sum-title { margin: 0 0 1.5rem; text-align: center; font-size: 1.6rem; }
+
+.sum-row { display: flex; align-items: flex-end; gap: 0.75rem; }
+.sum-field { flex: 1; display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+.sum-field label { font-size: 0.85rem; color: var(--muted); }
+
+.sum-field input {
+    padding: 0.75rem;
+    font-size: 1.1rem;
+    text-align: center;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(143, 169, 179, 0.35);
+    border-radius: 10px;
+    outline: none;
+}
+
+.sum-field input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.25);
+}
+
+.sum-operator { padding-bottom: 0.6rem; font-size: 1.8rem; font-weight: 700; color: #4ade80; }
+
+.sum-calculate {
+    width: 100%;
+    margin-top: 1.25rem;
+    padding: 0.85rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1c1405;
+    background: var(--action);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.15s, filter 0.15s;
+}
+
+.sum-calculate:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+.sum-output {
+    margin: 1.5rem 0;
+    padding: 1.1rem;
+    min-height: 3rem;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+.sum-output p { margin: 0; }
+.sum-result { font-size: 1.3rem; }
+.sum-result strong { color: #4ade80; font-size: 1.6rem; }
+.sum-placeholder { color: var(--muted); }
+.sum-error { color: var(--danger); }
+
+.sum-back {
+    width: 100%;
+    padding: 0.65rem;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid rgba(143, 169, 179, 0.4);
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.sum-back:hover { color: var(--accent); border-color: var(--accent); }
+
+@media (max-width: 480px) {
+    .sum-row { flex-direction: column; align-items: stretch; }
+    .sum-operator { text-align: center; padding: 0; }
+}
