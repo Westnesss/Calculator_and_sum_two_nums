@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { searchCharacters } from "../../apis/rickAndMortyApi";
 import { useDebounce } from "../../hooks/useDebounce";
 import { CharacterCard } from "../../components/CharacterCard";
@@ -7,7 +7,7 @@ import "./ApiSearch.css";
 
 export default function ApiSearch({ onBack }) {
   const [searchTerm, setSearchTerm] = useState("");
-  const [activeQuery, setActiveQuery] = useState("");
+  const [submittedQuery, setSubmittedQuery] = useState(null);
   const [characters, setCharacters] = useState([]);
   const [selectedCharacter, setSelectedCharacter] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -15,10 +15,7 @@ export default function ApiSearch({ onBack }) {
   const [retryCount, setRetryCount] = useState(0);
 
   const debouncedTerm = useDebounce(searchTerm, 500);
-
-  useEffect(() => {
-    setActiveQuery(debouncedTerm);
-  }, [debouncedTerm]);
+  const activeQuery = submittedQuery ?? debouncedTerm;
 
   useEffect(() => {
     const controller = new AbortController();
@@ -45,7 +42,7 @@ export default function ApiSearch({ onBack }) {
 
   const handleImmediateSearch = (event) => {
     event.preventDefault();
-    setActiveQuery(searchTerm);
+    setSubmittedQuery(searchTerm);
   };
 
   return (
@@ -57,7 +54,7 @@ export default function ApiSearch({ onBack }) {
 
       <form className="api-search-form" onSubmit={handleImmediateSearch}>
         <label htmlFor="api-search-input" className="api-sr-only">Buscar personaje por nombre</label>
-        <input id="api-search-input" type="text" className="api-search-input" placeholder="Buscar personaje (ej. Rick, Morty)..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
+        <input id="api-search-input" type="text" className="api-search-input" placeholder="Buscar personaje (ej. Rick, Morty)..." value={searchTerm} onChange={(e) => { setSearchTerm(e.target.value); setSubmittedQuery(null); }} />
         <button type="submit" className="api-search-btn" aria-label="Buscar">🔍</button>
       </form>
 

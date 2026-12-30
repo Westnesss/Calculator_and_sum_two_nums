@@ -14,7 +14,8 @@ Aplicación web modular construida con **React 19**, **Vite** y **Turborepo** co
    - Operaciones aritméticas básicas (`+`, `-`, `×`, `÷`), `00`, decimales, `DEL` y `C`.
    - Protección contra división por cero y lógica pura aislada en `apps/web/src/utils/calculatorLogic.js`.
 4. **Búsqueda en API (`api-search`)**
-   - Módulo de consulta y visualización de datos desde API externa.
+   - Buscador de personajes de **Rick and Morty** con debounce (`useDebounce`), búsqueda inmediata y modal de detalle.
+   - Manejo de estados de carga, error con reintento y cancelación con `AbortController`.
 5. **Formulario de Registro (`formulario`)**
    - Construido con **React Hook Form** y validación con **Zod**.
    - Envío asíncrono (`POST`) a `https://jsonplaceholder.typicode.com/posts` con estados de carga, éxito y error.
@@ -31,7 +32,10 @@ Aplicación web modular construida con **React 19**, **Vite** y **Turborepo** co
 ├── apps/
 │   └── web/
 │       └── src/
+│           ├── apis/               # Cliente Rick and Morty API
+│           ├── components/         # CharacterCard, CharacterModal
 │           ├── config/             # Credenciales de prueba
+│           ├── hooks/              # useDebounce
 │           ├── models/             # Esquema Zod del formulario
 │           ├── modules/            # api-search, calculadora, formulario, suma
 │           ├── pages/              # LoginPage, DashboardPage
@@ -81,4 +85,5 @@ La documentación funcional de cada módulo se encuentra en la carpeta `specs/`:
 - `specs/login-dashboard.md`
 - `specs/suma.md`
 - `specs/calculator.md`
+- `specs/api-search.md`
 - `specs/formulario.md`
