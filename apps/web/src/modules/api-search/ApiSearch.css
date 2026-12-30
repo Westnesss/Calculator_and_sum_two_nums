@@ -1,0 +1,74 @@
+.api-container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.api-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.api-title {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.api-back-btn,
+.api-retry-btn,
+.api-search-btn {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid #475569;
+  background-color: #1e293b;
+  color: #f8fafc;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.api-back-btn:hover,
+.api-retry-btn:hover,
+.api-search-btn:hover {
+  background-color: #334155;
+}
+
+.api-search-form {
+  display: flex;
+  gap: 8px;
+  max-width: 480px;
+  margin: 0 auto 24px;
+}
+
+.api-search-input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #475569;
+  background-color: #0f172a;
+  color: #f8fafc;
+  font-size: 1rem;
+}
+
+.api-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.api-status {
+  text-align: center;
+  padding: 24px 0;
+  color: #cbd5e1;
+}
+
+.api-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}

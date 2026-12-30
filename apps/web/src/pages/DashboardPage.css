@@ -1,0 +1,92 @@
+.dash-page {
+    --bg: #0f1c26;
+    --card: #162a37;
+    --text: #e6f2f1;
+    --muted: #8fa9b3;
+
+    min-height: 100vh;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 3rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--text);
+    background:
+            radial-gradient(circle at 80% 10%, rgba(45, 212, 191, 0.15), transparent 45%),
+            var(--bg);
+}
+
+.dash-header { text-align: center; margin-bottom: 2rem; }
+.dash-title { margin: 0; font-size: 2.2rem; }
+.dash-subtitle { margin: 0.4rem 0 0; color: var(--muted); }
+
+.dash-grid {
+    width: 100%;
+    max-width: 560px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.dash-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+    padding: 1.3rem;
+    text-align: left;
+    color: var(--text);
+    background: var(--card);
+    border: 1px solid color-mix(in srgb, var(--tone) 35%, transparent);
+    border-radius: 16px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.dash-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--tone);
+    box-shadow: 0 12px 28px color-mix(in srgb, var(--tone) 25%, transparent);
+}
+
+.dash-card:focus-visible { outline: 3px solid var(--tone); outline-offset: 2px; }
+
+/* One tone per tool (color psychology) */
+.dash-card--suma { --tone: #4ade80; }  /* green: growth */
+.dash-card--calc { --tone: #f5b942; }  /* amber: energy */
+.dash-card--api  { --tone: #60a5fa; }  /* blue: connectivity */
+.dash-card--form { --tone: #c084fc; }  /* violet: creativity */
+
+.dash-symbol {
+    display: grid;
+    place-items: center;
+    min-width: 46px;
+    height: 46px;
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--tone);
+    background: color-mix(in srgb, var(--tone) 15%, transparent);
+    border-radius: 12px;
+}
+
+.dash-card-title { font-size: 1.1rem; font-weight: 700; }
+.dash-card-text { font-size: 0.85rem; color: var(--muted); }
+
+.dash-logout {
+    margin-top: 2rem;
+    padding: 0.65rem 1.4rem;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid rgba(143, 169, 179, 0.4);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.dash-logout:hover { color: #ff8f7a; border-color: #ff8f7a; }
+
+@media (max-width: 599px) {
+    .dash-grid { grid-template-columns: 1fr; }
+}

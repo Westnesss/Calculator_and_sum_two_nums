@@ -1,0 +1,41 @@
+.api-card {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.api-card:hover,
+.api-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: #38bdf8;
+  outline: none;
+}
+
+.api-card-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+}
+
+.api-card-body {
+  padding: 12px;
+  text-align: left;
+}
+
+.api-card-title {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  color: #f8fafc;
+}
+
+.api-card-meta {
+  margin: 2px 0;
+  font-size: 0.875rem;
+  color: #cbd5e1;
+}
